@@ -16,4 +16,13 @@ docker compose exec -T app pytest -q
 - `POST /api/run` 接受与 `sample_data/cases.json` 任一单据同形的 JSON。
 - `GET /api/export/normal.csv` 导出候选，`.json` 下载全链路证据，`.jsonl` 导出逐项决策。
 
+## 跨版续文
+
+检索词里用引号写出的整句，会沿已核续文接缝跨版面查回。续文线索可以乱序到达，
+线索登记在 `continuation_clues`（也认 `links` 中 `type` 为 `continues` 一类的关系），
+版面上另有「下转第二版」「上接第一版」标记。只有登记线索、版面标记与同题系列中证据足够、
+且没有相反指向的接缝才会拼接；单靠版号相邻不构成接缝。跨版整句只有每一段都能切回
+原版并逐段回读时，才占一个排序名额；线索失效后从接缝重算，凭自己原文摘文命中的版面照常保留。
+回放页面在候选详情里列出拼接版面、整句各段出处和待核接缝。
+
 [业务规格](docs/SPEC.md) · [模块与回归清单](docs/DEPTH.md)

@@ -3,14 +3,37 @@ from unicodedata import normalize
 from .contracts import Search
 
 
-def segments(raw):
+def _content(raw):
     content = normalize("NFKC", raw).casefold().replace("“", '"').replace("”", '"')
     if content.count('"') % 2:
         raise ValueError("短语引号缺少另一端")
     if '""' in content:
         raise ValueError("完整短语不能为空")
-    terms = re.findall(r'"([^"]+)"|([\w-]+)', content)
+    return content
+
+
+def segments(raw):
+    terms = re.findall(r'"([^"]+)"|([\w-]+)', _content(raw))
     return list(dict.fromkeys((phrase or token).strip() for phrase, token in terms))
+
+
+def quoted_phrases(raw):
+    """引号内的整句原文，按出现顺序保留；比对时再折叠，展示仍用编目员写下的字面。"""
+    content = raw.replace("“", '"').replace("”", '"')
+    if content.count('"') % 2:
+        raise ValueError("短语引号缺少另一端")
+    found = re.findall(r'"([^"]+)"', content)
+    kept, seen = [], set()
+    for phrase in found:
+        phrase = phrase.strip()
+        key = normalize("NFKC", phrase).casefold()
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        kept.append(phrase)
+    if not kept and '"' in content:
+        raise ValueError("完整短语不能为空")
+    return kept
 
 
 def entity_scope(roots, aliases):

@@ -26,6 +26,8 @@ def shortlist_csv(report):
 
 def outcomes_jsonl(report):
     metadata = {key: report[key] for key in ('run_id', 'case', 'query', 'result_count')}
+    if 'pending_seams' in report:
+        metadata['pending_seams'] = report['pending_seams']
     records = ({'type': 'decision', **metadata}, *({'type': 'candidate', **row} for row in report['results']))
     return ''.join(dumps(record, sort_keys=True, ensure_ascii=False) + '\n' for record in records)
 

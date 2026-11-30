@@ -12,8 +12,9 @@
 | M2 版次目录快照 | 按入档时点冻结版次，分开主证据和补刊图候选 | `GET /api/module/imprint_archive` | `src/proofline/imprint_archive/snapshot.py` `src/proofline/imprint_archive/service.py` `src/proofline/imprint_archive/contracts.py` | `tests/test_imprint_archive.py` |
 | M3 标题及实体现代检索 | 融合历史词表、标题和确切事件码召回 | `GET /api/module/headline_postings` | `src/proofline/headline_postings/retrieval.py` `src/proofline/headline_postings/service.py` `src/proofline/headline_postings/contracts.py` | `tests/test_headline_postings.py` |
 | M4 勘误与补刊追链 | 检查勘误关系的类型、时点和方向并展开来源 | `GET /api/module/errata_links` | `src/proofline/errata_links/thread.py` `src/proofline/errata_links/service.py` `src/proofline/errata_links/contracts.py` | `tests/test_errata_links.py` |
-| M5 版面结果分流 | 按直接证据和链路衰减分数排序，同版面选代表 | `GET /api/module/edition_ranking` | `src/proofline/edition_ranking/rank.py` `src/proofline/edition_ranking/service.py` `src/proofline/edition_ranking/contracts.py` | `tests/test_edition_ranking.py` |
-| M6 馆藏回读证据 | 输出原文范围、目录定位、版次和补刊关联 | `GET /api/module/archive_citations` | `src/proofline/archive_citations/folio.py` `src/proofline/archive_citations/service.py` `src/proofline/archive_citations/contracts.py` | `tests/test_archive_citations.py` |
+| M5 跨版续文接缝 | 核对乱序到的续文线索与版面标记，只有证据足够的接缝才拼接 | `GET /api/module/continuation_seams` | `src/proofline/continuation_seams/seams.py` `src/proofline/continuation_seams/stitch.py` `src/proofline/continuation_seams/service.py` `src/proofline/continuation_seams/contracts.py` | `tests/test_continuation_seams.py` |
+| M6 版面结果分流 | 按直接证据和链路衰减分数排序，同版面选代表 | `GET /api/module/edition_ranking` | `src/proofline/edition_ranking/rank.py` `src/proofline/edition_ranking/service.py` `src/proofline/edition_ranking/contracts.py` | `tests/test_edition_ranking.py` |
+| M7 馆藏回读证据 | 输出原文范围、目录定位、版次、补刊关联和跨版引文 | `GET /api/module/archive_citations` | `src/proofline/archive_citations/folio.py` `src/proofline/archive_citations/service.py` `src/proofline/archive_citations/contracts.py` | `tests/test_archive_citations.py` |
 
 ## 陷阱登记
 
@@ -23,3 +24,6 @@
 | TRAP-50 | 标题相关性数值盖过事件精确召回 | 词频放大使确切事件消失 | 按独立排名做倒数融合 | `src/proofline/headline_postings/retrieval.py` | `tests/test_headline_postings.py::test_scale_difference_does_not_change_fusion` |
 | TRAP-20 | 附录互相引用 | 遍历不结束且证据反复累积 | BFS 为访问过的版面维护集合 | `src/proofline/errata_links/thread.py` | `tests/test_errata_links.py::test_cycles_never_repeat_seed_or_descendant` |
 | TRAP-45 | 全角片段、连字或 Emoji 与原文偏移 | 归一化位置直接套用会截断原版 | 维护字符归一展开到原始索引，所有引文回切核对 | `src/proofline/archive_citations/folio.py` | `tests/test_archive_citations.py::test_fullwidth_and_ligatures_map_to_original_article_span` |
+| TRAP-61 | 断在两个版面的整句，续文线索乱序甚至失效 | 按到手顺序硬接，把相邻另一篇稿子当原话 | 线索按内容定向；接缝须有互相独立的证据族且无相反指向；无标记可依据时不接 | `src/proofline/continuation_seams/seams.py` | `tests/test_continuation_seams.py::test_adjacent_pages_without_evidence_never_form_a_seam` `tests/test_continuation_seams.py::test_clue_arriving_in_reverse_order_still_resolves_by_content` |
+| TRAP-62 | 跨版拼接后的引文偏移 | 拼接文本的偏移套到单版原文上会错位 | 拼接沿用同一套折叠展开；每个命中切回各段原版并逐段回读 | `src/proofline/continuation_seams/stitch.py` | `tests/test_continuation_seams.py::test_pieces_map_back_to_each_original_page` |
+| TRAP-63 | 续文线索事后失效，整句回读不到 | 整篇稿子被连坐剔除，或误占排序名额 | 线索失效即从接缝重算；只有全部段落可回读的跨版命中才占排序名额，正文独立命中的版面照常保留 | `src/proofline/edition_ranking/rank.py` | `tests/test_continuation_seams.py::test_stale_clue_does_not_remove_independent_hits` |

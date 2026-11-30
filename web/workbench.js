@@ -143,7 +143,10 @@ function selection(index, report) {
     }
     const candidate = report.results[index];
     byId('candidate-name').textContent = candidate?.title || '本单据无可用候选';
-    byId('candidate-detail').replaceChildren(candidate ? describeCandidate(candidate, report) : element('p', '切换处理阶段查看未入选的原因。', 'empty'));
+    const detail = candidate ? describeCandidate(candidate, report) : element('p', '切换处理阶段查看未入选的原因。', 'empty');
+    const pending = pendingSeams(report);
+    if (pending) detail.append(pending);
+    byId('candidate-detail').replaceChildren(detail);
 }
 async function boot() {
     try {

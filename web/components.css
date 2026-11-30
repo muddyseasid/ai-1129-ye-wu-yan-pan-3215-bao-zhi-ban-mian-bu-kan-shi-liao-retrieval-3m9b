@@ -34,3 +34,16 @@ footer { border-top:1px solid var(--press); display:flex; justify-content:space-
 .errata-chain li { border-top:1px solid var(--line); padding:9px 0; }
 .errata-chain small,.errata-chain strong { display:block; }
 .errata-chain small { color:var(--quiet); }
+.seam-flag { display:inline-block; font-size:12px; color:var(--rule); letter-spacing:.08em; }
+.seam-flag.pending { color:var(--quiet); }
+.seam-chain { border-top:1px dashed var(--line); margin-top:8px; padding-top:8px; }
+.seam-pages,.seam-phrase,.seam-note { margin:4px 0; }
+.seam-phrase { font:600 15px var(--font-display); }
+.seam-pieces { padding-left:18px; margin:4px 0; }
+.seam-pieces li { padding:5px 0; border-top:1px solid var(--line); }
+.seam-pieces small { display:block; color:var(--quiet); }
+.seam-pieces li.unverified { color:var(--rule); text-decoration:line-through wavy; }
+.seam-note { color:var(--quiet); font-size:12px; }
+.pending-seams { border-top:2px solid var(--press); margin-top:12px; padding-top:8px; }
+.pending-seams h4 { margin:0 0 5px; font-family:var(--font-display); }
+.pending-seams ul { margin:0; padding-left:18px; color:var(--quiet); }

@@ -9,12 +9,15 @@ class Rated:
     channel: str
     linked: int
     mentions: int
+    basis: str = "原文摘文"
 
     def __post_init__(self):
         if not isfinite(self.score) or self.score < 0:
             raise ValueError("档案编目分数必须为有限非负数")
         if self.linked < 0 or self.mentions < 0:
             raise ValueError("匹配词与引用数量不能为负")
+        if self.basis not in {"原文摘文", "跨版续文"}:
+            raise ValueError("排序依据须为原文摘文或跨版续文")
 
     def audit_row(self, parents, location):
         strongest = sorted(parents, key=lambda item: (-item[0], item[1]))
@@ -27,6 +30,7 @@ class Rated:
             "linked_from": list(dict.fromkeys(key for _, key in strongest)),
             "role": "主检索证据" if self.mentions or not strongest else "关联补刊证据",
             "page_key": [location["published"], location["edition"], location["page"]],
+            "basis": self.basis,
         }
 
 

@@ -30,12 +30,14 @@ def execute(case: dict, through: str | None = None, limit: int | None = None) ->
             break
     decision = prior.get(next(reversed(MODULES)), {})
     ranked = decision.get('results', [])
+    seams = prior.get('continuation_seams', {})
     return {
         'run_id': sha256(encoded.encode()).hexdigest()[:16],
         'case': case.get('name', '现场请求'),
         'query': query,
         'result_count': len(ranked),
         'results': ranked[:limit] if limit is not None else ranked,
+        'pending_seams': seams.get('pending', []),
         'decision': {key: value for key, value in decision.items() if key != 'results'},
         'stages': prior,
     }

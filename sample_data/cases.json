@@ -1,7 +1,7 @@
 {
   "normal": {
     "name": "柳埠渡口修缮报道和补刊勘误",
-    "query": "渡口 防汛",
+    "query": "\"东堤的候船棚在修缮期间改为临时售票处，巡夜由镇公所每夜两次\" 渡口 防汛",
     "request": {
       "from_day": "1982-11-01",
       "through": "1982-11-28",
@@ -36,8 +36,21 @@
         "published": "1982-11-03",
         "edition": "晨刊",
         "page": 1,
-        "headline": "古渡修通，首班轮渡五点开",
-        "extract": "民生版消息：古渡修通后，首班轮渡由东堤出发。沿江护堤路段同时恢复。",
+        "headline": "古渡修通，首班轮渡五点开（上）",
+        "extract": "民生版消息：古渡修通后，首班轮渡由东堤出发。沿江护堤路段同时恢复。东堤的候船棚在修缮期间改为临时售票处，巡夜由镇公所每夜（下转第二版）",
+        "kind": "original",
+        "event_id": "FERRY-8211",
+        "city": "柳埠",
+        "revision": 1,
+        "catalogued_at": "2026-07-21T10:30+08:00"
+      },
+      {
+        "id": "LB1103-C2",
+        "published": "1982-11-03",
+        "edition": "晨刊",
+        "page": 2,
+        "headline": "古渡修通，首班轮渡五点开（下）",
+        "extract": "（上接第一版）两次。候船棚每日五时开门。",
         "kind": "original",
         "event_id": "FERRY-8211",
         "city": "柳埠",
@@ -141,6 +154,26 @@
         "target": "LB1199-XX",
         "type": "adds",
         "archived_at": "2026-07-22T11:30+08:00"
+      }
+    ],
+    "continuation_clues": [
+      {
+        "id": "SC-2",
+        "from": "LB1103-C2",
+        "to": "LB1103-A1",
+        "registered_at": "2026-07-23T09:00+08:00"
+      },
+      {
+        "id": "SC-1",
+        "from": "LB1103-A1",
+        "to": "LB1103-C2",
+        "registered_at": "2026-07-23T09:00+08:00"
+      },
+      {
+        "id": "SC-4",
+        "from": "LB1103-C2",
+        "to": "LB1104-B3",
+        "registered_at": "2026-07-23T09:00+08:00"
       }
     ]
   },
